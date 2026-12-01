@@ -2594,3 +2594,169 @@ body.light-theme .mode-pill.active {
     justify-content: space-between;
   }
 }
+
+/* ==========================================================================
+   TYPEBUD — COLOR & LIGHT-THEME FIX
+   A restrained ink / paper palette with one warm accent.
+   ========================================================================== */
+:root {
+  --bg-body: #111318;
+  --bg-card: #1a1e26;
+  --bg-card-hover: #222733;
+  --bg-surface: #252b35;
+  --bg-surface-elevated: #303846;
+  --bg-pill: rgba(255, 255, 255, 0.045);
+  --bg-pill-hover: rgba(255, 255, 255, 0.085);
+  --bg-pill-active: rgba(240, 106, 66, 0.14);
+  --border-subtle: #343b47;
+  --border-card: #3c4552;
+  --border-accent: #f06a42;
+  --text-main: #f0f1f3;
+  --text-secondary: #a5acb8;
+  --text-muted: #78818f;
+  --text-untyped: #525b68;
+  --accent-cyan: #f06a42;
+  --accent-cyan-bright: #ff8965;
+  --accent-teal: #e97853;
+  --accent-emerald: #62b58a;
+  --accent-emerald-bright: #83d1a7;
+  --accent-amber: #e8b46a;
+  --caret-color: #ff8965;
+  --caret-glow: rgba(255, 137, 101, 0.22);
+}
+
+.mode-pill.active {
+  background: var(--accent-cyan);
+  color: #191a1e;
+  border-color: var(--accent-cyan);
+}
+
+.beginner-pill.active {
+  background: #d9b8ed;
+  color: #241b2b;
+  border-color: #d9b8ed;
+}
+
+.hud-item::before {
+  background: var(--accent-cyan);
+}
+
+.arena-card.active-typing {
+  border-color: var(--accent-cyan);
+  box-shadow: inset 3px 0 0 var(--accent-cyan), 0 14px 34px rgba(0, 0, 0, 0.16);
+}
+
+.progress-bar-fill,
+.keycap.active-target,
+.keycap.key-pressed {
+  border-color: var(--accent-cyan);
+}
+
+.progress-bar-fill {
+  background: var(--accent-cyan);
+}
+
+.keycap.active-target,
+.keycap.key-pressed {
+  background: rgba(240, 106, 66, 0.14);
+}
+
+/* Light theme: explicit foreground colors prevent lesson headings and labels
+   from inheriting white text on a pale background. */
+body.light-theme {
+  --bg-body: #f3f2ee;
+  --bg-card: #ffffff;
+  --bg-card-hover: #ecebe6;
+  --bg-surface: #e9e8e2;
+  --bg-surface-elevated: #deded7;
+  --bg-pill: rgba(28, 31, 38, 0.045);
+  --bg-pill-hover: rgba(28, 31, 38, 0.08);
+  --bg-pill-active: rgba(201, 79, 45, 0.12);
+  --border-subtle: #d7d6cf;
+  --border-card: #c9c8c0;
+  --border-accent: #c94f2d;
+  --text-main: #20232a;
+  --text-secondary: #555d68;
+  --text-muted: #737b86;
+  --text-untyped: #aeb3ba;
+  --accent-cyan: #c94f2d;
+  --accent-cyan-bright: #ad3e21;
+  --accent-teal: #b94b2e;
+  --accent-emerald: #39845e;
+  --accent-emerald-bright: #28734e;
+  --accent-amber: #9a641f;
+  --caret-color: #c94f2d;
+  --caret-glow: rgba(201, 79, 45, 0.18);
+}
+
+body.light-theme .pill-group {
+  background: #e9e8e2;
+  border-color: #d7d6cf;
+}
+
+body.light-theme .mode-pill.active {
+  background: #c94f2d;
+  color: #ffffff;
+  border-color: #c94f2d;
+}
+
+body.light-theme .beginner-pill.active {
+  background: #eadcf3;
+  color: #392744;
+  border-color: #cbb1dc;
+}
+
+body.light-theme .beginner-tutor-panel,
+body.light-theme .lesson-instruction-box,
+body.light-theme .finger-guidance-bar,
+body.light-theme .lesson-dropdown {
+  background: #ffffff;
+  border-color: #d7d6cf;
+}
+
+body.light-theme .lesson-heading,
+body.light-theme .instruction-text strong,
+body.light-theme .finger-guidance-bar,
+body.light-theme .lesson-dropdown {
+  color: #20232a;
+}
+
+body.light-theme .lesson-badge {
+  color: #ad3e21;
+}
+
+body.light-theme .instruction-text {
+  color: #555d68;
+}
+
+body.light-theme .target-label {
+  color: #737b86;
+}
+
+body.light-theme .target-key-badge {
+  background: #e9e8e2;
+  color: #20232a;
+  border-color: #d7d6cf;
+}
+
+body.light-theme .target-finger-badge {
+  color: #ad3e21;
+}
+
+body.light-theme .lesson-nav-btn:hover {
+  color: #20232a;
+}
+
+body.light-theme .pause-title,
+body.light-theme .creator-name,
+body.light-theme .privacy-highlight-box strong {
+  color: #20232a;
+}
+
+body.light-theme .hud-item,
+body.light-theme .arena-card,
+body.light-theme .modal-card,
+body.light-theme .beginner-tutor-panel,
+body.light-theme .visual-keyboard-card {
+  background: #ffffff;
+}
