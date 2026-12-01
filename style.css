@@ -3039,3 +3039,255 @@ body.light-theme .lesson-nav-btn:hover { color: #242a23; }
   }
   .words-wrapper { font-size: 1.15rem; }
 }
+
+/* ======================================================================
+   TYPEBUD — restrained ink & clay finish
+   Final overrides: one restrained accent, crisp borders, no lime or rings.
+   ====================================================================== */
+:root {
+  --bg-body: #17191d;
+  --bg-card: #1e2126;
+  --bg-card-hover: #252930;
+  --bg-surface: #22262c;
+  --bg-surface-elevated: #2b3037;
+  --bg-pill: #20242a;
+  --bg-pill-hover: #2a2f36;
+  --bg-pill-active: #3a2d2a;
+
+  --border-subtle: #3a3f47;
+  --border-card: #424851;
+  --border-accent: #bd8068;
+  --border-accent-glow: transparent;
+
+  --text-main: #e8e5df;
+  --text-secondary: #aaa8a2;
+  --text-muted: #777b82;
+  --text-untyped: #656b73;
+
+  --accent-cyan: #bd8068;
+  --accent-cyan-bright: #d29a82;
+  --accent-teal: #bd8068;
+  --accent-emerald: #8eaa98;
+  --accent-emerald-bright: #a9c1b0;
+  --accent-rose: #c47769;
+  --accent-rose-glow: transparent;
+  --accent-amber: #bd8068;
+  --caret-color: #d29a82;
+  --caret-glow: transparent;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
+  --shadow-glow: none;
+  --shadow-card: none;
+}
+
+/* Keep the page quiet: no decorative ambient glow. */
+body::before { display: none; }
+
+/* Controls use the same ink surface and a visible, consistent border. */
+.icon-btn,
+.pill-btn,
+.mode-pill,
+.lesson-nav-btn,
+.lesson-dropdown,
+.timer-control-btn,
+.keycap {
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.mode-pill.active,
+body.light-theme .mode-pill.active {
+  color: #211b19;
+  background: #bd8068;
+  border-color: #bd8068;
+}
+
+.beginner-pill.active,
+body.light-theme .beginner-pill.active {
+  color: var(--text-main);
+  background: #34303a;
+  border-color: #75647c;
+}
+
+.settings-bar {
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: .55rem .65rem;
+  background: var(--bg-card);
+}
+
+.pill-group {
+  border: 0;
+  background: transparent;
+}
+
+.arena-card,
+.beginner-tutor-panel,
+.visual-keyboard-card,
+.modal-card {
+  border: 1px solid var(--border-card);
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.beginner-tutor-panel {
+  border-left: 1px solid var(--border-card);
+  background: var(--bg-card);
+}
+
+.lesson-instruction-box {
+  background: #292a2d;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+}
+
+.lesson-badge { color: #d29a82; }
+
+/* The timer is a compact bordered label, not text trapped in a circle. */
+.timer-visual-wrap {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  display: inline-flex;
+  padding: .28rem .5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  background: var(--bg-card);
+}
+.timer-ring-svg { display: none !important; }
+.timer-value-wrap {
+  position: static;
+  z-index: auto;
+  align-items: baseline;
+}
+.timer-display {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.timer-item { gap: .35rem; }
+
+/* Text states are filled blocks, never underlines or colored rules. */
+.words-wrapper {
+  letter-spacing: -.018em;
+  line-height: 1.9;
+  font-weight: 500;
+}
+.char {
+  border-radius: 2px;
+  box-shadow: none !important;
+  padding: 0 .015em;
+}
+.word.active .char { color: #c6c2bb; }
+.char.correct {
+  color: #e5e9e3;
+  background: #35443d;
+  border-radius: 2px;
+}
+.char.incorrect {
+  color: #fff0e9;
+  background: #94594d;
+  border-radius: 2px;
+}
+.char.extra {
+  color: #f0c0ae;
+  background: #563832;
+  border-radius: 2px;
+}
+.smooth-caret {
+  width: 2px;
+  border-radius: 0;
+  box-shadow: none;
+  background: #d29a82;
+}
+
+.arena-card.active-typing {
+  border-color: #bd8068;
+  box-shadow: none;
+}
+
+/* Warm paper theme, retaining the same clay accent. */
+body.light-theme {
+  --bg-body: #f1eee8;
+  --bg-card: #f8f6f1;
+  --bg-card-hover: #ece8e1;
+  --bg-surface: #e9e5de;
+  --bg-surface-elevated: #ded9d0;
+  --bg-pill: #eeeae3;
+  --bg-pill-hover: #e4dfd7;
+  --bg-pill-active: #ead8cf;
+  --border-subtle: #d2ccc3;
+  --border-card: #c9c2b8;
+  --border-accent: #a96d57;
+  --text-main: #292a2c;
+  --text-secondary: #626268;
+  --text-muted: #85838a;
+  --text-untyped: #a8a5a0;
+  --accent-cyan: #a96d57;
+  --accent-cyan-bright: #925842;
+  --accent-teal: #a96d57;
+  --accent-emerald: #557665;
+  --accent-emerald-bright: #456653;
+  --accent-rose: #a9574b;
+  --accent-amber: #a96d57;
+  --caret-color: #925842;
+  --caret-glow: transparent;
+  --shadow-card: none;
+}
+
+body.light-theme .settings-bar,
+body.light-theme .timer-visual-wrap,
+body.light-theme .beginner-tutor-panel,
+body.light-theme .lesson-instruction-box,
+body.light-theme .arena-card,
+body.light-theme .visual-keyboard-card,
+body.light-theme .modal-card {
+  background: var(--bg-card);
+  border-color: var(--border-card);
+  color: var(--text-main);
+}
+
+body.light-theme .lesson-instruction-box {
+  background: #eee8e1;
+  border-color: #d2ccc3;
+}
+body.light-theme .lesson-heading,
+body.light-theme .instruction-text strong,
+body.light-theme .finger-guidance-bar,
+body.light-theme .lesson-dropdown,
+body.light-theme .timer-display {
+  color: var(--text-main);
+}
+body.light-theme .lesson-badge { color: #925842; }
+body.light-theme .word.active .char { color: #55545a; }
+body.light-theme .char.correct {
+  color: #294b3c;
+  background: #d8e4dc;
+}
+body.light-theme .char.incorrect {
+  color: #fff8f4;
+  background: #a9574b;
+}
+body.light-theme .char.extra {
+  color: #78483e;
+  background: #f0dcd4;
+}
+body.light-theme .smooth-caret { background: #925842; }
+body.light-theme .arena-card.active-typing { border-color: #a96d57; }
+body.light-theme .beginner-pill.active {
+  color: #403846;
+  background: #e7dfe9;
+  border-color: #b8a8bd;
+}
+
+@media (max-width: 640px) {
+  .timer-visual-wrap { padding: .2rem .4rem; }
+  .timer-display { font-size: .92rem; }
+}
