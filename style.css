@@ -3963,3 +3963,63 @@ body.light-theme .keyboard-hints kbd { background: #f0f2f6; border-color: #dfe3e
 body.light-theme button:focus-visible,
 body.light-theme select:focus-visible,
 body.light-theme .words-viewport:focus-visible { outline-color: rgba(101, 91, 215, .3); }
+
+/* Active typing finger: brighten and glow in that finger's own colour. */
+.finger-group .finger-glow-tip {
+  opacity: .72;
+  transition: r .16s ease, opacity .16s ease, filter .16s ease;
+}
+.finger-group.active-finger .finger-glow-tip {
+  r: 8px;
+  opacity: 1;
+  animation: finger-guidance-pulse 1.25s ease-in-out infinite;
+}
+.finger-group.active-finger .pinky-tip {
+  filter: drop-shadow(0 0 3px #e8799b) drop-shadow(0 0 7px rgba(232,121,155,.9));
+}
+.finger-group.active-finger .ring-tip {
+  filter: drop-shadow(0 0 3px #a18be5) drop-shadow(0 0 7px rgba(161,139,229,.9));
+}
+.finger-group.active-finger .middle-tip {
+  filter: drop-shadow(0 0 3px #42aaa0) drop-shadow(0 0 7px rgba(66,170,160,.9));
+}
+.finger-group.active-finger .index-tip {
+  filter: drop-shadow(0 0 3px #efb45b) drop-shadow(0 0 7px rgba(239,180,91,.95));
+}
+.finger-group.active-finger .thumb-tip {
+  filter: drop-shadow(0 0 3px #6c9fe2) drop-shadow(0 0 7px rgba(108,159,226,.95));
+}
+@keyframes finger-guidance-pulse {
+  0%, 100% { opacity: .88; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finger-group.active-finger .finger-glow-tip { animation: none; }
+}
+
+
+/* Highlight the complete recommended finger, not only its fingertip dot. */
+.finger-highlight {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 15px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, filter .18s ease;
+}
+.finger-group.active-finger .finger-highlight {
+  opacity: .62;
+  animation: finger-whole-glow 1.25s ease-in-out infinite;
+}
+.finger-group.active-finger .finger-highlight:where(.finger-highlight) {
+  filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor);
+}
+#finger-left-pinky.active-finger .finger-highlight, #finger-right-pinky.active-finger .finger-highlight { stroke: #e8799b; filter: drop-shadow(0 0 4px #e8799b) drop-shadow(0 0 9px rgba(232,121,155,.9)); }
+#finger-left-ring.active-finger .finger-highlight, #finger-right-ring.active-finger .finger-highlight { stroke: #a18be5; filter: drop-shadow(0 0 4px #a18be5) drop-shadow(0 0 9px rgba(161,139,229,.9)); }
+#finger-left-middle.active-finger .finger-highlight, #finger-right-middle.active-finger .finger-highlight { stroke: #42aaa0; filter: drop-shadow(0 0 4px #42aaa0) drop-shadow(0 0 9px rgba(66,170,160,.9)); }
+#finger-left-index.active-finger .finger-highlight, #finger-right-index.active-finger .finger-highlight { stroke: #efb45b; filter: drop-shadow(0 0 4px #efb45b) drop-shadow(0 0 9px rgba(239,180,91,.9)); }
+#finger-left-thumb.active-finger .finger-highlight, #finger-right-thumb.active-finger .finger-highlight { stroke: #6c9fe2; filter: drop-shadow(0 0 4px #6c9fe2) drop-shadow(0 0 9px rgba(108,159,226,.9)); }
+@keyframes finger-whole-glow { 0%,100% { opacity: .48; } 50% { opacity: .82; } }
+@media (prefers-reduced-motion: reduce) { .finger-group.active-finger .finger-highlight { animation: none; } }
