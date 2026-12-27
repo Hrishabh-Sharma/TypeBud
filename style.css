@@ -3291,3 +3291,675 @@ body.light-theme .beginner-pill.active {
   .timer-visual-wrap { padding: .2rem .4rem; }
   .timer-display { font-size: .92rem; }
 }
+
+
+/* Usability refinement: shared controls and compact duration selection */
+:root {
+  --type-xs: 0.75rem;
+  --type-sm: 0.875rem;
+  --type-base: 1rem;
+  --type-lg: 1.125rem;
+  --type-xl: 1.25rem;
+  --type-2xl: 1.5rem;
+  --type-3xl: 1.875rem;
+  --type-4xl: 2.25rem;
+  --type-display: 2.5rem;
+}
+
+button,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--border-accent);
+  outline-offset: 3px;
+}
+
+.header-actions .icon-btn,
+.header-actions .pill-btn {
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.header-actions .icon-btn:hover,
+.header-actions .pill-btn:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--text-muted);
+  color: var(--text-main);
+}
+
+.duration-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.duration-controls .pill-group {
+  gap: 2px;
+}
+
+.duration-select {
+  min-height: 32px;
+  max-width: 116px;
+  padding: 0.25rem 1.7rem 0.25rem 0.6rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+  cursor: pointer;
+}
+
+.duration-select:hover {
+  border-color: var(--text-muted);
+  color: var(--text-main);
+}
+
+.duration-select option {
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.duration-restart-btn {
+  min-height: 34px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.duration-restart-btn:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-pill-active);
+  color: var(--text-main);
+}
+
+.timer-control-btn {
+  min-width: 40px;
+  min-height: 32px;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--type-xs);
+}
+
+.timer-control-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .duration-controls { justify-content: center; }
+  .duration-select { max-width: 108px; }
+}
+
+/* ======================================================================
+   TypeBud visual refresh — clean light interface with violet accents
+   Based on the supplied TypeBud reference. Existing IDs and interactions
+   are intentionally preserved.
+   ====================================================================== */
+:root {
+  color-scheme: light;
+  --bg-body: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fbfcff;
+  --bg-surface: #f2f4f8;
+  --bg-surface-elevated: #e9edf5;
+  --bg-pill: #f0f2f7;
+  --bg-pill-hover: #e8ebf4;
+  --bg-pill-active: #6258d8;
+  --border-subtle: #e0e4ec;
+  --border-card: #e2e6ee;
+  --border-accent: #786fe0;
+  --border-accent-glow: rgba(104, 91, 220, .18);
+  --text-main: #202638;
+  --text-secondary: #657084;
+  --text-muted: #8992a2;
+  --text-untyped: #aab2c0;
+  --accent-cyan: #665bd6;
+  --accent-cyan-bright: #6258d8;
+  --accent-teal: #39a99a;
+  --accent-emerald: #259c82;
+  --accent-emerald-bright: #21977f;
+  --accent-rose: #df718e;
+  --accent-rose-glow: rgba(223, 113, 142, .13);
+  --accent-amber: #e4a84f;
+  --finger-pinky: #e8799b;
+  --finger-ring: #a18be5;
+  --finger-middle: #42aaa0;
+  --finger-index: #efb45b;
+  --finger-thumb: #6c9fe2;
+  --caret-color: #655bd7;
+  --caret-glow: rgba(101, 91, 215, .22);
+  --shadow-card: 0 2px 8px rgba(30, 42, 68, .045);
+  --shadow-glow: 0 0 0 3px rgba(101, 91, 215, .08);
+}
+
+html, body { background: var(--bg-body); color: var(--text-main); }
+body::before { display: none; }
+.app-wrapper {
+  width: min(100% - 64px, 1380px);
+  max-width: 1380px;
+  padding: 1.1rem 0 1.5rem;
+}
+.app-header {
+  min-height: 76px;
+  padding: 0 2px 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #e7eaf0;
+}
+.brand-title { color: #5f58c9; font-size: 1.45rem; font-weight: 750; letter-spacing: -.045em; }
+.logo-icon { width: 40px; height: 40px; }
+.tagline { color: #7e8797; font-size: .78rem; }
+.header-actions { gap: .5rem; }
+.icon-btn, .records-btn, .pill-btn { color: #697387; }
+.icon-btn { border-radius: 10px; }
+.icon-btn:hover, .records-btn:hover { background: #f0f1fa; color: #5f58c9; }
+.game-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 1rem 1.1rem;
+}
+.settings-bar {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .55rem;
+  background: #fff;
+  border: 1px solid #e4e7ee;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+.settings-bar .divider { display: none; }
+.setting-group { gap: .7rem; }
+.setting-label { color: #30384b; font-size: .82rem; font-weight: 650; min-width: 62px; }
+.pill-group { padding: 3px; gap: 2px; background: #f1f3f8; border-radius: 999px; }
+.mode-pill {
+  min-height: 30px;
+  padding: .35rem .8rem;
+  border: 0;
+  border-radius: 999px;
+  color: #586174;
+  background: transparent;
+  font-size: .78rem;
+  font-weight: 550;
+}
+.mode-pill:hover { background: #e7e9f3; color: #3d4560; }
+.mode-pill.active { background: #655bd7; color: #fff; box-shadow: 0 2px 5px rgba(78, 68, 186, .2); }
+.duration-controls { gap: .35rem; }
+.duration-controls .pill-group { background: transparent; padding: 0; }
+.duration-select { min-height: 30px; background: #f1f3f8; border: 0; color: #596276; }
+.duration-restart-btn { min-height: 31px; background: #fff; border-color: #dce1e9; color: #465064; }
+.duration-restart-btn:hover { background: #f4f2ff; border-color: #b8b1ed; color: #5f58c9; }
+.live-hud {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(94px, 1fr));
+  align-items: stretch;
+  gap: .55rem;
+  margin: 0;
+  padding: .7rem;
+  background: #fff;
+  border: 1px solid #e4e7ee;
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+.hud-item {
+  min-width: 94px;
+  min-height: 70px;
+  padding: .55rem .7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .28rem;
+  background: #fafbfc;
+  border: 1px solid #e8ebf1;
+  border-radius: 10px;
+}
+.hud-item::before { display: none; }
+.hud-value { color: #202638; font-size: 1.42rem; font-weight: 750; }
+.hud-title { color: #7b8494; font-size: .7rem; text-transform: none; letter-spacing: 0; font-weight: 550; }
+.timer-item { flex-direction: column; }
+.timer-visual-wrap { width: auto; height: auto; }
+.timer-ring-svg { display: none; }
+.timer-value-wrap { align-items: baseline; }
+.timer-display { color: #202638; font-size: 1.4rem; }
+.timer-sub-row { flex-direction: column-reverse; gap: .12rem; margin: 0; }
+.timer-control-btn { margin-top: .25rem; min-height: 26px; padding: .2rem .55rem; border-radius: 7px; background: #fff; border-color: #dfe3eb; color: #4e586b; font-size: .68rem; }
+.timer-control-btn:hover { background: #f3f1ff; border-color: #c7c0f2; color: #5e55c9; }
+.hud-chars { gap: .3rem; }
+.char-counts-row { font-size: 1.35rem; }
+.arena-card {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-height: 248px;
+  padding: 2.15rem 2.6rem;
+  margin: 0;
+  background: #fff;
+  border: 2px solid #8178df;
+  border-radius: 13px;
+  box-shadow: 0 7px 18px rgba(35, 42, 70, .055);
+}
+.arena-card.active-typing { border-color: #7066d7; box-shadow: 0 0 0 3px rgba(112, 102, 215, .07), 0 7px 18px rgba(35, 42, 70, .055); }
+.words-viewport { height: 150px; }
+.words-wrapper { font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.55; gap: .45rem .7rem; letter-spacing: 0; }
+.word.active .char { color: #687386; }
+.char.correct { color: #263047; }
+.char:not(.correct):not(.incorrect) { color: #6f79cf; }
+.smooth-caret { background: #655bd7; box-shadow: 0 0 7px rgba(101, 91, 215, .25); }
+.visual-keyboard-card {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 0;
+  padding: .4rem 1.1rem .25rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  gap: .35rem;
+}
+.keyboard-top-controls { justify-content: center; border: 0; padding: 0; }
+.keyboard-top-controls .text-toggle-btn { display: none; }
+.keyboard-legend { justify-content: center; color: #697386; gap: 1rem; font-size: .76rem; }
+.finger-dot { width: 9px; height: 9px; }
+.keyboard-flanked-layout { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(400px, 2.8fr) minmax(120px, 1fr); gap: 1.1rem; align-items: end; }
+.side-hand-panel { width: 100%; max-width: 180px; justify-self: center; background: transparent; border: 0; border-radius: 0; padding: 0; gap: .15rem; }
+.hand-side-badge { font-size: .72rem; color: #747d8d; letter-spacing: .06em; }
+.hand-svg-container { max-width: 150px; }
+.hand-vector-svg { max-width: 145px; }
+.hand-palm-base, .finger-bone { fill: #f9fafc; stroke: #aeb6c4; stroke-width: 1.5; }
+.finger-svg-text { display: none; }
+.finger-glow-tip { opacity: 1; }
+.center-keyboard-panel {
+  padding: .75rem .9rem;
+  background: #fff;
+  border: 1px solid #e4e7ed;
+  border-radius: 13px;
+  box-shadow: 0 3px 10px rgba(30, 42, 68, .06);
+}
+.keyboard-grid { gap: 5px; }
+.keyboard-row { gap: 5px; }
+.keycap {
+  height: 39px;
+  min-width: 0;
+  flex: 1 1 0;
+  background: #f7f8fa;
+  border: 1px solid #d9dee7;
+  border-radius: 6px;
+  color: #465064;
+  box-shadow: 0 1px 0 #e1e5ec;
+  font-size: .83rem;
+}
+.keycap.key-space { flex: 5 1 0; min-width: 0; }
+.keycap.active-target { background: #eeeaff; border-color: #9289e5; color: #5147b7; }
+.keycap.key-pressed { background: #e6e2ff; border-color: #7469d8; color: #5147b7; }
+.keycap.home-anchor::after { background: #aab2c0; }
+.bottom-controls { grid-column: 1 / -1; grid-row: 4; margin-top: -.3rem; }
+.restart-action-btn, .keyboard-toggle-btn { background: #fff; border: 1px solid #dfe3eb; color: #626d80; }
+.restart-action-btn:hover, .keyboard-toggle-btn:hover { background: #f2f0ff; border-color: #c6c0ef; color: #5e55c9; }
+.keyboard-hints { color: #8a93a2; }
+.keyboard-hints kbd { background: #f0f2f6; border-color: #dfe3eb; color: #606b7e; }
+button, select { transition: background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease; }
+button:focus-visible, select:focus-visible, .words-viewport:focus-visible { outline: 3px solid rgba(101, 91, 215, .25); outline-offset: 2px; }
+
+@media (max-width: 1050px) {
+  .game-container { grid-template-columns: 1fr; }
+  .settings-bar, .live-hud { grid-column: 1; }
+  .settings-bar { grid-row: 1; }
+  .live-hud { grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .arena-card { grid-row: 3; }
+  .visual-keyboard-card { grid-row: 4; }
+  .bottom-controls { grid-row: 5; }
+}
+@media (max-width: 680px) {
+  .app-wrapper { width: min(100% - 24px, 1380px); padding-top: .75rem; }
+  .app-header { min-height: 62px; margin-bottom: .85rem; }
+  .brand-title { font-size: 1.2rem; }
+  .logo-icon { width: 34px; height: 34px; }
+  .tagline { font-size: .68rem; }
+  .header-actions { gap: .2rem; }
+  .records-btn span { display: none; }
+  .settings-bar { padding: .8rem; }
+  .setting-group { width: 100%; flex-wrap: wrap; gap: .35rem; }
+  .setting-label { min-width: 58px; }
+  .mode-pill { padding: .32rem .58rem; font-size: .72rem; }
+  .duration-controls { flex-wrap: wrap; }
+  .live-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: .5rem; }
+  .hud-item { min-width: 0; min-height: 62px; }
+  .arena-card { min-height: 190px; padding: 1.3rem 1rem; }
+  .words-viewport { height: 145px; }
+  .words-wrapper { font-size: 1.18rem; gap: .35rem .5rem; }
+  .keyboard-flanked-layout { grid-template-columns: 1fr; gap: .7rem; }
+  .side-hand-panel { display: none; }
+  .center-keyboard-panel { width: 100%; padding: .55rem .35rem; overflow-x: auto; }
+  .keyboard-grid { min-width: 470px; }
+  .keycap { height: 34px; font-size: .72rem; }
+  .keyboard-legend { gap: .55rem; font-size: .68rem; }
+  .bottom-controls { margin-top: 0; }
+  .keyboard-hints { display: none; }
+}
+
+/* ======================================================================
+   TypeBud night theme — the same violet identity as the day theme
+   ====================================================================== */
+body:not(.light-theme) {
+  color-scheme: dark;
+  --bg-body: #11121b;
+  --bg-card: #191a28;
+  --bg-card-hover: #202136;
+  --bg-surface: #222337;
+  --bg-surface-elevated: #2c2d45;
+  --bg-pill: #24253a;
+  --bg-pill-hover: #30314b;
+  --bg-pill-active: #6258d8;
+  --border-subtle: #34354d;
+  --border-card: #34354d;
+  --border-accent: #8980f0;
+  --border-accent-glow: rgba(137, 128, 240, .28);
+  --text-main: #f0efff;
+  --text-secondary: #b0b2ca;
+  --text-muted: #8588a5;
+  --text-untyped: #656984;
+  --accent-cyan: #9a92ff;
+  --accent-cyan-bright: #b1abff;
+  --accent-teal: #55c5b5;
+  --accent-emerald: #4ab99d;
+  --accent-emerald-bright: #72d2b9;
+  --accent-rose: #f08ba8;
+  --accent-rose-glow: rgba(240, 139, 168, .16);
+  --accent-amber: #f0bd70;
+  --finger-pinky: #e8799b;
+  --finger-ring: #a18be5;
+  --finger-middle: #42aaa0;
+  --finger-index: #efb45b;
+  --finger-thumb: #6c9fe2;
+  --caret-color: #a49cff;
+  --caret-glow: rgba(164, 156, 255, .28);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, .22);
+  --shadow-glow: 0 0 0 3px rgba(101, 91, 215, .14);
+}
+
+body:not(.light-theme)::before { display: none; }
+body:not(.light-theme) .app-header { border-bottom-color: var(--border-subtle); }
+body:not(.light-theme) .brand-title { color: #aaa4ff; }
+body:not(.light-theme) .tagline,
+body:not(.light-theme) .icon-btn,
+body:not(.light-theme) .records-btn,
+body:not(.light-theme) .pill-btn { color: var(--text-secondary); }
+body:not(.light-theme) .icon-btn:hover,
+body:not(.light-theme) .records-btn:hover { background: var(--bg-surface); color: #c1bcff; }
+body:not(.light-theme) .settings-bar,
+body:not(.light-theme) .live-hud,
+body:not(.light-theme) .arena-card,
+body:not(.light-theme) .center-keyboard-panel {
+  background: var(--bg-card);
+  border-color: var(--border-card);
+  color: var(--text-main);
+  box-shadow: var(--shadow-card);
+}
+body:not(.light-theme) .setting-label { color: var(--text-main); }
+body:not(.light-theme) .pill-group { background: var(--bg-surface); }
+body:not(.light-theme) .mode-pill { color: var(--text-secondary); }
+body:not(.light-theme) .mode-pill:hover { background: var(--bg-surface-elevated); color: var(--text-main); }
+body:not(.light-theme) .mode-pill.active { background: #6258d8; color: #fff; }
+body:not(.light-theme) .duration-select { background: var(--bg-surface); color: var(--text-main); }
+body:not(.light-theme) .duration-restart-btn,
+body:not(.light-theme) .timer-control-btn,
+body:not(.light-theme) .restart-action-btn,
+body:not(.light-theme) .keyboard-toggle-btn {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+body:not(.light-theme) .duration-restart-btn:hover,
+body:not(.light-theme) .timer-control-btn:hover,
+body:not(.light-theme) .restart-action-btn:hover,
+body:not(.light-theme) .keyboard-toggle-btn:hover {
+  background: #303052;
+  border-color: #7770dc;
+  color: #d0ccff;
+}
+body:not(.light-theme) .hud-item {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+body:not(.light-theme) .hud-value,
+body:not(.light-theme) .timer-display { color: var(--text-main); }
+body:not(.light-theme) .hud-title,
+body:not(.light-theme) .keyboard-legend,
+body:not(.light-theme) .hand-side-badge,
+body:not(.light-theme) .keyboard-hints { color: var(--text-secondary); }
+body:not(.light-theme) .arena-card { border-color: #7770dc; }
+body:not(.light-theme) .arena-card.active-typing { border-color: #a49cff; box-shadow: 0 0 0 3px rgba(101, 91, 215, .14); }
+body:not(.light-theme) .word.active .char { color: #c4c5dc; }
+body:not(.light-theme) .char:not(.correct):not(.incorrect) { color: #a49cff; }
+body:not(.light-theme) .char.correct { color: #e5e4ff; background: #343252; }
+body:not(.light-theme) .char.incorrect { color: #fff0f4; background: #914d68; }
+body:not(.light-theme) .char.extra { color: #f5c0d0; background: #513044; }
+body:not(.light-theme) .smooth-caret { background: #a49cff; box-shadow: 0 0 7px rgba(164, 156, 255, .35); }
+body:not(.light-theme) .keycap {
+  background: var(--bg-surface);
+  border-color: #41425d;
+  color: #d4d5e9;
+  box-shadow: 0 1px 0 #151622;
+}
+body:not(.light-theme) .keycap.active-target { background: #39345f; border-color: #8d84ed; color: #d7d3ff; }
+body:not(.light-theme) .keycap.key-pressed { background: #5149a0; border-color: #a49cff; color: #fff; }
+body:not(.light-theme) .keycap.home-anchor::after { background: #777b99; }
+body:not(.light-theme) .hand-palm-base,
+body:not(.light-theme) .finger-bone { fill: #242538; stroke: #656984; }
+body:not(.light-theme) .keyboard-hints kbd { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary); }
+body:not(.light-theme) .header-actions .icon-btn,
+body:not(.light-theme) .header-actions .pill-btn { background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary); }
+body:not(.light-theme) button:focus-visible,
+body:not(.light-theme) select:focus-visible,
+body:not(.light-theme) .words-viewport:focus-visible { outline-color: rgba(164, 156, 255, .55); }
+
+
+/* Anatomical hand outlines matching the reference design */
+.hand-outline-svg { max-width: 165px; }
+.hand-outline {
+  fill: none;
+  stroke: #aeb6c4;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.finger-glow-tip { opacity: 1; stroke: none; transition: r .14s ease, filter .14s ease, opacity .14s ease; }
+.finger-group.active-finger .finger-glow-tip { r: 7.5px; filter: drop-shadow(0 0 4px currentColor); opacity: 1; }
+body:not(.light-theme) .hand-outline { stroke: #7f8aa3; }
+body:not(.light-theme) .hand-outline-svg { filter: drop-shadow(0 2px 3px rgba(0,0,0,.12)); }
+@media (max-width: 760px) { .hand-outline-svg { max-width: 112px; } }
+
+
+/* Final night palette: true black surfaces with the original TypeBud purple.
+   Day mode is intentionally untouched. */
+body:not(.light-theme) {
+  --bg-body: #000000;
+  --bg-card: #0b0b0f;
+  --bg-card-hover: #121218;
+  --bg-surface: #111116;
+  --bg-surface-elevated: #1a1a22;
+  --bg-pill: #111116;
+  --bg-pill-hover: #20202a;
+  --bg-pill-active: #655bd7;
+  --border-subtle: #292833;
+  --border-card: #292833;
+  --border-accent: #655bd7;
+  --border-accent-glow: rgba(101, 91, 215, .28);
+  --text-main: #f4f3ff;
+  --text-secondary: #b9b7c9;
+  --text-muted: #89869b;
+  --text-untyped: #77748b;
+  --accent-cyan: #8178df;
+  --accent-cyan-bright: #9a92ec;
+  --caret-color: #8178df;
+  --caret-glow: rgba(101, 91, 215, .32);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, .42);
+}
+body:not(.light-theme) .brand-title { color: #8178df; }
+body:not(.light-theme) .icon-btn:hover,
+body:not(.light-theme) .records-btn:hover { color: #a39cf0; }
+body:not(.light-theme) .mode-pill.active { background: #655bd7; color: #fff; }
+body:not(.light-theme) .duration-restart-btn:hover,
+body:not(.light-theme) .timer-control-btn:hover,
+body:not(.light-theme) .restart-action-btn:hover,
+body:not(.light-theme) .keyboard-toggle-btn:hover {
+  background: #211d42; border-color: #655bd7; color: #d8d4ff;
+}
+body:not(.light-theme) .arena-card { border-color: #655bd7; }
+body:not(.light-theme) .arena-card.active-typing { border-color: #8178df; box-shadow: 0 0 0 3px rgba(101, 91, 215, .18); }
+body:not(.light-theme) .char:not(.correct):not(.incorrect) { color: #9189e8; }
+body:not(.light-theme) .smooth-caret { background: #8178df; box-shadow: 0 0 7px rgba(101, 91, 215, .42); }
+body:not(.light-theme) .keycap.active-target { background: #211d42; border-color: #655bd7; color: #d8d4ff; }
+body:not(.light-theme) .keycap.key-pressed { background: #655bd7; border-color: #8178df; color: #fff; }
+body:not(.light-theme) .hand-outline { stroke: #77748b; }
+
+/* Reference-matched daytime palette: cool mist background, white panels,
+   original TypeBud violet accents. Night mode remains pure black. */
+body.light-theme {
+  color-scheme: light;
+  --bg-body: #f4f6fb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8f9fd;
+  --bg-surface: #f5f6fa;
+  --bg-surface-elevated: #eceef5;
+  --bg-pill: #f0f1f7;
+  --bg-pill-hover: #e8eaf4;
+  --bg-pill-active: #655bd7;
+  --border-subtle: #e1e5ed;
+  --border-card: #e1e5ed;
+  --border-accent: #8178df;
+  --border-accent-glow: rgba(101, 91, 215, .16);
+  --text-main: #263047;
+  --text-secondary: #788397;
+  --text-muted: #929bad;
+  --text-untyped: #aab2c2;
+  --accent-cyan: #655bd7;
+  --accent-cyan-bright: #8178df;
+  --accent-teal: #42aaa0;
+  --accent-emerald: #399b8e;
+  --accent-emerald-bright: #55b7a9;
+  --accent-rose: #e8799b;
+  --accent-rose-glow: rgba(232, 121, 155, .14);
+  --accent-amber: #efb45b;
+  --caret-color: #655bd7;
+  --caret-glow: rgba(101, 91, 215, .22);
+  --finger-pinky: #e8799b;
+  --finger-ring: #a18be5;
+  --finger-middle: #42aaa0;
+  --finger-index: #efb45b;
+  --finger-thumb: #6c9fe2;
+  --shadow-card: 0 4px 18px rgba(35, 42, 70, .055);
+  --shadow-glow: 0 0 0 3px rgba(101, 91, 215, .08);
+}
+body.light-theme,
+body.light-theme html { background-color: #f4f6fb; color: #263047; }
+body.light-theme::before { display: none; }
+body.light-theme .app-header { border-bottom-color: #e1e5ed; }
+body.light-theme .brand-title { color: #655bd7; }
+body.light-theme .tagline,
+body.light-theme .setting-label,
+body.light-theme .hud-title,
+body.light-theme .keyboard-legend,
+body.light-theme .hand-side-badge,
+body.light-theme .keyboard-hints { color: #788397; }
+body.light-theme .settings-bar,
+body.light-theme .live-hud,
+body.light-theme .hud-item,
+body.light-theme .center-keyboard-panel,
+body.light-theme .modal-card {
+  background: #fff;
+  border-color: #e1e5ed;
+  color: #263047;
+  box-shadow: 0 4px 18px rgba(35, 42, 70, .045);
+}
+body.light-theme .pill-group { background: #f0f1f7; }
+body.light-theme .mode-pill { color: #59647a; }
+body.light-theme .mode-pill:hover { background: #e8eaf4; color: #303a52; }
+body.light-theme .mode-pill.active,
+body.light-theme .beginner-pill.active { background: #655bd7; border-color: #655bd7; color: #fff; }
+body.light-theme .duration-select,
+body.light-theme .duration-restart-btn,
+body.light-theme .timer-control-btn,
+body.light-theme .restart-action-btn,
+body.light-theme .keyboard-toggle-btn,
+body.light-theme .header-actions .icon-btn,
+body.light-theme .header-actions .pill-btn {
+  background: #fff;
+  border-color: #e1e5ed;
+  color: #59647a;
+}
+body.light-theme .duration-restart-btn:hover,
+body.light-theme .timer-control-btn:hover,
+body.light-theme .restart-action-btn:hover,
+body.light-theme .keyboard-toggle-btn:hover,
+body.light-theme .header-actions .icon-btn:hover,
+body.light-theme .header-actions .pill-btn:hover {
+  background: #f2f0ff;
+  border-color: #c9c3f1;
+  color: #5e55c9;
+}
+body.light-theme .hud-value,
+body.light-theme .timer-display { color: #202a40; }
+body.light-theme .arena-card {
+  background: #fff;
+  border: 2px solid #8178df;
+  box-shadow: 0 7px 18px rgba(35, 42, 70, .055);
+}
+body.light-theme .arena-card.active-typing {
+  border-color: #7066d7;
+  box-shadow: 0 0 0 3px rgba(112, 102, 215, .07), 0 7px 18px rgba(35, 42, 70, .055);
+}
+body.light-theme .word.active .char { color: #687386; }
+body.light-theme .char:not(.correct):not(.incorrect) { color: #6f79cf; }
+body.light-theme .char.correct { color: #263047; }
+body.light-theme .smooth-caret { background: #655bd7; box-shadow: 0 0 7px rgba(101, 91, 215, .25); }
+body.light-theme .keycap {
+  background: #f7f8fa;
+  border-color: #d9dee7;
+  color: #465064;
+  box-shadow: 0 1px 0 #e1e5ec;
+}
+body.light-theme .keycap.active-target { background: #eeeaff; border-color: #9289e5; color: #5147b7; }
+body.light-theme .keycap.key-pressed { background: #e6e2ff; border-color: #7469d8; color: #5147b7; }
+body.light-theme .keycap.home-anchor::after { background: #aab2c0; }
+body.light-theme .hand-palm-base,
+body.light-theme .finger-bone { fill: #f9fafc; stroke: #aeb6c4; }
+body.light-theme .hand-outline { stroke: #aeb6c4; }
+body.light-theme .keyboard-hints kbd { background: #f0f2f6; border-color: #dfe3eb; color: #606b7e; }
+body.light-theme button:focus-visible,
+body.light-theme select:focus-visible,
+body.light-theme .words-viewport:focus-visible { outline-color: rgba(101, 91, 215, .3); }
