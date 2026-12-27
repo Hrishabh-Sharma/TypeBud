@@ -36,30 +36,10 @@
       </div>
 
       <div class="header-actions">
-        <!-- Beginner Tutor Toggle Button -->
-        <button id="tutorHeaderBtn" class="pill-btn tutor-action-btn" aria-label="Beginner Typing Academy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-          </svg>
-          <span>Beginner Tutor</span>
-        </button>
 <!-- Theme Toggle Button -->
 <button id="themeToggle" class="icon-btn" title="Switch theme" aria-label="Switch to light theme">
   <span id="themeIcon">☀️</span>
 </button>
-        <!-- Custom / Text Template Button -->
-        <button id="pdfTemplateBtn" class="pill-btn template-action-btn" aria-label="Custom or Text Template">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-            <polyline points="10 9 9 9 8 9"></polyline>
-          </svg>
-          <span>Text / Custom</span>
-        </button>
-
         <!-- Sound Toggle -->
         <button id="soundToggle" class="icon-btn" title="Toggle Sound (Alt + M)" aria-label="Toggle Sound">
           <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -130,22 +110,29 @@
 
         <div class="setting-group" role="group" aria-label="Time Mode">
           <span class="setting-label">Duration:</span>
-          <div class="pill-group pill-group-wrap" id="timeGroup">
-            <button class="mode-pill active" data-time="60">1m</button>
-            <button class="mode-pill" data-time="180">3m</button>
-            <button class="mode-pill" data-time="300">5m</button>
-            <button class="mode-pill" data-time="600">10m</button>
-            <button class="mode-pill" data-time="900">15m</button>
-            <button class="mode-pill" data-time="1200">20m</button>
-            <button class="mode-pill" data-time="1500">25m</button>
-            <button class="mode-pill" data-time="1800">30m</button>
-            <button class="mode-pill" data-time="2100">35m</button>
-            <button class="mode-pill" data-time="2400">40m</button>
-            <button class="mode-pill" data-time="2700">45m</button>
-            <button class="mode-pill" data-time="3000">50m</button>
-            <button class="mode-pill" data-time="3300">55m</button>
-            <button class="mode-pill" data-time="3600">60m</button>
-            <button class="mode-pill" data-time="0" title="Untimed: Type until the document is complete">♾️ Untimed</button>
+          <div class="duration-controls" id="timeGroup">
+            <div class="pill-group" role="group" aria-label="Common test durations">
+              <button type="button" class="mode-pill active" data-time="60" aria-pressed="true">1m</button>
+              <button type="button" class="mode-pill" data-time="300" aria-pressed="false">5m</button>
+              <button type="button" class="mode-pill" data-time="900" aria-pressed="false">15m</button>
+              <button type="button" class="mode-pill" data-time="1800" aria-pressed="false">30m</button>
+            </div>
+            <label class="visually-hidden" for="moreTimeSelect">More test durations</label>
+            <select id="moreTimeSelect" class="duration-select" aria-label="More test durations">
+              <option value="" selected>More…</option>
+              <option value="180">3m</option>
+              <option value="600">10m</option>
+              <option value="1200">20m</option>
+              <option value="1500">25m</option>
+              <option value="2100">35m</option>
+              <option value="2400">40m</option>
+              <option value="2700">45m</option>
+              <option value="3000">50m</option>
+              <option value="3300">55m</option>
+              <option value="3600">60m</option>
+              <option value="0">Untimed</option>
+            </select>
+            <button type="button" class="duration-restart-btn" id="restartTimeBtn" title="Restart the current test">↻ <span>Restart</span></button>
           </div>
         </div>
       </section>
@@ -329,7 +316,6 @@
             <span class="legend-item"><span class="finger-dot index-dot"></span> Index</span>
             <span class="legend-item"><span class="finger-dot thumb-dot"></span> Thumb</span>
           </div>
-          <button class="text-toggle-btn" id="toggleKeyboardBtn">Hide Guide</button>
         </div>
 
         <!-- 3-Column Layout: Left Hand | Keyboard Center | Right Hand -->
@@ -341,44 +327,13 @@
               <span class="hand-side-badge">Left Hand</span>
             </div>
             <div class="hand-svg-container">
-              <svg class="hand-vector-svg" viewBox="0 0 150 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Palm Silhouette -->
-                <path class="hand-palm-base" d="M30 115 C30 95, 120 95, 120 120 C120 160, 105 195, 80 200 C50 195, 30 160, 30 115 Z" />
-                
-                <!-- Left Pinky -->
-                <g class="finger-group" id="finger-left-pinky" data-finger="left-pinky">
-                  <rect x="14" y="55" width="20" height="60" rx="10" class="finger-bone pinky-bone" />
-                  <circle cx="24" cy="65" r="5" class="finger-glow-tip pinky-tip" />
-                  <text x="24" y="94" class="finger-svg-text">Pinky</text>
-                </g>
-
-                <!-- Left Ring -->
-                <g class="finger-group" id="finger-left-ring" data-finger="left-ring">
-                  <rect x="38" y="28" width="22" height="75" rx="11" class="finger-bone ring-bone" />
-                  <circle cx="49" cy="40" r="5" class="finger-glow-tip ring-tip" />
-                  <text x="49" y="76" class="finger-svg-text">Ring</text>
-                </g>
-
-                <!-- Left Middle -->
-                <g class="finger-group" id="finger-left-middle" data-finger="left-middle">
-                  <rect x="64" y="16" width="22" height="85" rx="11" class="finger-bone middle-bone" />
-                  <circle cx="75" cy="28" r="5" class="finger-glow-tip middle-tip" />
-                  <text x="75" y="66" class="finger-svg-text">Mid</text>
-                </g>
-
-                <!-- Left Index -->
-                <g class="finger-group" id="finger-left-index" data-finger="left-index">
-                  <rect x="90" y="26" width="22" height="78" rx="11" class="finger-bone index-bone" />
-                  <circle cx="101" cy="38" r="5" class="finger-glow-tip index-tip" />
-                  <text x="101" y="74" class="finger-svg-text">Idx</text>
-                </g>
-
-                <!-- Left Thumb -->
-                <g class="finger-group" id="finger-left-thumb" data-finger="left-thumb" transform="rotate(30 118 115)">
-                  <rect x="110" y="80" width="22" height="60" rx="11" class="finger-bone thumb-bone" />
-                  <circle cx="121" cy="92" r="5" class="finger-glow-tip thumb-tip" />
-                  <text x="121" y="118" class="finger-svg-text">Thumb</text>
-                </g>
+              <svg class="hand-vector-svg hand-outline-svg" viewBox="0 0 170 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Left hand finger guide">
+                <path class="hand-outline" d="M58 211 C58 198 58 187 55 176 C51 159 42 142 35 125 C29 111 22 96 18 83 C15 73 18 64 25 62 C32 60 37 66 41 76 L53 111 L45 47 C43 35 48 27 56 27 C64 27 68 34 69 45 L77 105 L78 23 C78 11 84 5 92 6 C101 7 104 14 103 26 L102 107 L113 42 C115 30 122 25 130 28 C138 31 140 38 137 50 L125 119 L139 91 C144 81 152 79 158 84 C165 90 161 99 157 108 L139 151 C132 168 122 181 111 191 C105 197 104 204 104 211" />
+                <g class="finger-group" id="finger-left-pinky" data-finger="left-pinky"><circle class="finger-glow-tip pinky-tip" cx="25" cy="92" r="5.5" /></g>
+                <g class="finger-group" id="finger-left-ring" data-finger="left-ring"><circle class="finger-glow-tip ring-tip" cx="55" cy="43" r="5.5" /></g>
+                <g class="finger-group" id="finger-left-middle" data-finger="left-middle"><circle class="finger-glow-tip middle-tip" cx="91" cy="29" r="5.5" /></g>
+                <g class="finger-group" id="finger-left-index" data-finger="left-index"><circle class="finger-glow-tip index-tip" cx="127" cy="49" r="5.5" /></g>
+                <g class="finger-group" id="finger-left-thumb" data-finger="left-thumb"><circle class="finger-glow-tip thumb-tip" cx="145" cy="119" r="5.5" /></g>
               </svg>
             </div>
           </div>
@@ -396,44 +351,13 @@
               <span class="hand-side-badge">Right Hand</span>
             </div>
             <div class="hand-svg-container">
-              <svg class="hand-vector-svg" viewBox="0 0 150 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Palm Silhouette -->
-                <path class="hand-palm-base" d="M30 120 C30 95, 120 95, 120 115 C120 160, 100 195, 70 200 C45 195, 30 160, 30 120 Z" />
-
-                <!-- Right Thumb -->
-                <g class="finger-group" id="finger-right-thumb" data-finger="right-thumb" transform="rotate(-30 32 115)">
-                  <rect x="18" y="80" width="22" height="60" rx="11" class="finger-bone thumb-bone" />
-                  <circle cx="29" cy="92" r="5" class="finger-glow-tip thumb-tip" />
-                  <text x="29" y="118" class="finger-svg-text">Thumb</text>
-                </g>
-
-                <!-- Right Index -->
-                <g class="finger-group" id="finger-right-index" data-finger="right-index">
-                  <rect x="38" y="26" width="22" height="78" rx="11" class="finger-bone index-bone" />
-                  <circle cx="49" cy="38" r="5" class="finger-glow-tip index-tip" />
-                  <text x="49" y="74" class="finger-svg-text">Idx</text>
-                </g>
-
-                <!-- Right Middle -->
-                <g class="finger-group" id="finger-right-middle" data-finger="right-middle">
-                  <rect x="64" y="16" width="22" height="85" rx="11" class="finger-bone middle-bone" />
-                  <circle cx="75" cy="28" r="5" class="finger-glow-tip middle-tip" />
-                  <text x="75" y="66" class="finger-svg-text">Mid</text>
-                </g>
-
-                <!-- Right Ring -->
-                <g class="finger-group" id="finger-right-ring" data-finger="right-ring">
-                  <rect x="90" y="28" width="22" height="75" rx="11" class="finger-bone ring-bone" />
-                  <circle cx="101" cy="40" r="5" class="finger-glow-tip ring-tip" />
-                  <text x="101" y="76" class="finger-svg-text">Ring</text>
-                </g>
-
-                <!-- Right Pinky -->
-                <g class="finger-group" id="finger-right-pinky" data-finger="right-pinky">
-                  <rect x="116" y="55" width="20" height="60" rx="10" class="finger-bone pinky-bone" />
-                  <circle cx="126" cy="65" r="5" class="finger-glow-tip pinky-tip" />
-                  <text x="126" y="94" class="finger-svg-text">Pinky</text>
-                </g>
+              <svg class="hand-vector-svg hand-outline-svg right-hand-svg" viewBox="0 0 170 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Right hand finger guide">
+                <path class="hand-outline" d="M112 211 C112 198 112 187 115 176 C119 159 128 142 135 125 C141 111 148 96 152 83 C155 73 152 64 145 62 C138 60 133 66 129 76 L117 111 L125 47 C127 35 122 27 114 27 C106 27 102 34 101 45 L93 105 L92 23 C92 11 86 5 78 6 C69 7 66 14 67 26 L68 107 L57 42 C55 30 48 25 40 28 C32 31 30 38 33 50 L45 119 L31 91 C26 81 18 79 12 84 C5 90 9 99 13 108 L31 151 C38 168 48 181 59 191 C65 197 66 204 66 211" />
+                <g class="finger-group" id="finger-right-thumb" data-finger="right-thumb"><circle class="finger-glow-tip thumb-tip" cx="25" cy="119" r="5.5" /></g>
+                <g class="finger-group" id="finger-right-index" data-finger="right-index"><circle class="finger-glow-tip index-tip" cx="43" cy="49" r="5.5" /></g>
+                <g class="finger-group" id="finger-right-middle" data-finger="right-middle"><circle class="finger-glow-tip middle-tip" cx="79" cy="29" r="5.5" /></g>
+                <g class="finger-group" id="finger-right-ring" data-finger="right-ring"><circle class="finger-glow-tip ring-tip" cx="115" cy="43" r="5.5" /></g>
+                <g class="finger-group" id="finger-right-pinky" data-finger="right-pinky"><circle class="finger-glow-tip pinky-tip" cx="145" cy="92" r="5.5" /></g>
               </svg>
             </div>
           </div>
@@ -454,7 +378,7 @@
             <span>Restart Test</span>
           </button>
 
-          <button id="toggleKeyboardGlobalBtn" class="pill-btn keyboard-toggle-btn" title="Show or hide on-screen keyboard & hands guide">
+          <button id="toggleKeyboardGlobalBtn" class="pill-btn keyboard-toggle-btn" title="Show or hide on-screen keyboard & hands guide" aria-controls="visualKeyboardCard" aria-expanded="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="4" width="20" height="16" rx="2"></rect>
               <line x1="6" y1="8" x2="6" y2="8"></line>
