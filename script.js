@@ -388,12 +388,12 @@ themeToggle.addEventListener('click', () => {
       recordsBtn: document.getElementById('recordsBtn'),
       aboutBtn: document.getElementById('aboutBtn'),
       shortcutsBtn: document.getElementById('shortcutsBtn'),
-      pdfTemplateBtn: document.getElementById('pdfTemplateBtn'),
-      tutorHeaderBtn: document.getElementById('tutorHeaderBtn'),
 
       // Settings
       difficultyPills: document.querySelectorAll('#difficultyGroup .mode-pill'),
       timePills: document.querySelectorAll('#timeGroup .mode-pill'),
+      moreTimeSelect: document.getElementById('moreTimeSelect'),
+      restartTimeBtn: document.getElementById('restartTimeBtn'),
       customModePill: document.getElementById('customModePill'),
       beginnerModePill: document.getElementById('beginnerModePill'),
 
@@ -411,7 +411,6 @@ themeToggle.addEventListener('click', () => {
       // Visual Keyboard & Hands
       visualKeyboardCard: document.getElementById('visualKeyboardCard'),
       keyboardGrid: document.getElementById('keyboardGrid'),
-      toggleKeyboardBtn: document.getElementById('toggleKeyboardBtn'),
       toggleKeyboardGlobalBtn: document.getElementById('toggleKeyboardGlobalBtn'),
       keyboardToggleText: document.getElementById('keyboardToggleText'),
       handsDiagramContainer: document.getElementById('handsDiagramContainer'),
@@ -645,8 +644,9 @@ themeToggle.addEventListener('click', () => {
       state.elements.keyboardToggleText.textContent = "Hide Keyboard Guide";
     } else {
       state.elements.visualKeyboardCard.classList.add('hidden');
-      state.elements.keyboardToggleText.textContent = "Keyboard & Hands Guide";
+      state.elements.keyboardToggleText.textContent = "Show Keyboard Guide";
     }
+    state.elements.toggleKeyboardGlobalBtn.setAttribute('aria-expanded', String(show));
   }
 
   // ==========================================================================
@@ -1233,7 +1233,8 @@ themeToggle.addEventListener('click', () => {
       if (wordHasError) {
         currentWordEl.classList.add('has-error');
         state.incorrectKeystrokes++;
-        audioEngine.playError();
+        // Character-level mistakes already played the error sound when typed.
+        // Space only submits the word; it must not replay that sound.
       } else {
         state.correctKeystrokes++;
         audioEngine.playClick();
@@ -1900,6 +1901,10 @@ themeToggle.addEventListener('click', () => {
       resetGame();
       focusInput();
     });
+    state.elements.restartTimeBtn.addEventListener('click', () => {
+      resetGame();
+      focusInput();
+    });
 
     // Pause timer controls
     state.elements.pauseTimerBtn.addEventListener('click', togglePause);
@@ -1907,8 +1912,6 @@ themeToggle.addEventListener('click', () => {
 
     state.elements.soundToggle.addEventListener('click', toggleSound);
 
-    // Beginner header trigger
-    state.elements.tutorHeaderBtn.addEventListener('click', activateBeginnerMode);
     state.elements.footerTutorBtn.addEventListener('click', activateBeginnerMode);
 
     // Mode Selection Pills
@@ -1936,14 +1939,29 @@ themeToggle.addEventListener('click', () => {
       });
     });
 
-    // Time Selection Pills
+    // Common duration presets
     state.elements.timePills.forEach(pill => {
       pill.addEventListener('click', () => {
-        state.elements.timePills.forEach(p => p.classList.remove('active'));
+        state.elements.timePills.forEach(p => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
         pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
+        state.elements.moreTimeSelect.value = '';
         state.timeLimit = parseInt(pill.dataset.time, 10);
         resetGame();
       });
+    });
+
+    state.elements.moreTimeSelect.addEventListener('change', (event) => {
+      if (event.target.value === '') return;
+      state.elements.timePills.forEach(p => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
+      state.timeLimit = parseInt(event.target.value, 10);
+      resetGame();
     });
 
     // Beginner Lesson Navigation
@@ -1971,23 +1989,12 @@ themeToggle.addEventListener('click', () => {
 
     state.elements.advanceLessonBtn.addEventListener('click', advanceToNextLesson);
 
-    // Visual Keyboard Toggles
-    state.elements.toggleKeyboardBtn.addEventListener('click', () => {
-      setKeyboardVisibility(false);
-    });
-
+    // Visual Keyboard Toggle
     state.elements.toggleKeyboardGlobalBtn.addEventListener('click', () => {
       setKeyboardVisibility(!state.isKeyboardVisible);
     });
 
-    // Custom / PDF Template Buttons & Modal
-    state.elements.pdfTemplateBtn.addEventListener('click', () => {
-      if (!state.elements.customTextarea.value) {
-        state.elements.customTextarea.value = PRESETS.tech;
-      }
-      updateTemplateStats();
-      showModal(state.elements.customTemplateModal);
-    });
+    // Custom text remains available from the Mode selector and footer.
 
     state.elements.editCustomTemplateBtn.addEventListener('click', () => {
       showModal(state.elements.customTemplateModal);
