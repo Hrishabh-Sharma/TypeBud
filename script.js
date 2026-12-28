@@ -473,6 +473,7 @@ themeToggle.addEventListener('click', () => {
       finalTimeElapsed: document.getElementById('finalTimeElapsed'),
       finalKeystrokePace: document.getElementById('finalKeystrokePace'),
       modalRestartBtn: document.getElementById('modalRestartBtn'),
+      modalCloseBtn: document.getElementById('modalCloseBtn'),
       modalChangeDiffBtn: document.getElementById('modalChangeDiffBtn'),
       modalShareBtn: document.getElementById('modalShareBtn'),
       shareBtnText: document.getElementById('shareBtnText'),
@@ -2074,6 +2075,9 @@ themeToggle.addEventListener('click', () => {
 
     // Results Modal Buttons
     state.elements.modalRestartBtn.addEventListener('click', resetGame);
+    state.elements.modalCloseBtn.addEventListener('click', () => {
+      hideModal(state.elements.resultsModal);
+    });
     state.elements.modalShareBtn.addEventListener('click', copyResultsSummary);
     state.elements.modalChangeDiffBtn.addEventListener('click', () => {
       hideModal(state.elements.resultsModal);
