@@ -27,7 +27,7 @@ function setTheme(theme) {
   localStorage.setItem('typebud-theme', theme);
 }
 
-setTheme(localStorage.getItem('typebud-theme') || 'dark');
+setTheme(localStorage.getItem('typebud-theme') || 'light');
 
 themeToggle.addEventListener('click', () => {
   const isLight = document.body.classList.contains('light-theme');
