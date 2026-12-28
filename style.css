@@ -4022,4 +4022,101 @@ body.light-theme .words-viewport:focus-visible { outline-color: rgba(101, 91, 21
 #finger-left-index.active-finger .finger-highlight, #finger-right-index.active-finger .finger-highlight { stroke: #efb45b; filter: drop-shadow(0 0 4px #efb45b) drop-shadow(0 0 9px rgba(239,180,91,.9)); }
 #finger-left-thumb.active-finger .finger-highlight, #finger-right-thumb.active-finger .finger-highlight { stroke: #6c9fe2; filter: drop-shadow(0 0 4px #6c9fe2) drop-shadow(0 0 9px rgba(108,159,226,.9)); }
 @keyframes finger-whole-glow { 0%,100% { opacity: .48; } 50% { opacity: .82; } }
-@media (prefers-reduced-motion: reduce) { .finger-group.active-finger .finger-highlight { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .finger-group.active-finger .finger-highlight { animation: none; } }\n\n
+/* ==========================================================================
+   Search-friendly supporting content — follows the existing TypeBud theme
+   ========================================================================== */
+.seo-content {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 1080px);
+  margin: 44px auto 24px;
+  padding: 30px clamp(18px, 4vw, 42px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+.seo-content-inner { max-width: 920px; margin: 0 auto; }
+.seo-eyebrow {
+  margin-bottom: 8px;
+  color: var(--accent-cyan-bright);
+  font: 600 0.78rem/1.4 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.seo-content h2 {
+  margin: 0 0 12px;
+  color: var(--text-main);
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.seo-intro, .seo-closing {
+  max-width: 78ch;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.seo-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0;
+}
+.seo-feature {
+  padding: 17px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+.seo-feature h3, .seo-how h3, .seo-faq h3 {
+  margin: 0 0 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+.seo-feature p, .seo-how li, .seo-faq details p {
+  color: var(--text-secondary);
+  font-size: .93rem;
+  line-height: 1.75;
+}
+.seo-how { margin: 28px 0; }
+.seo-how ol { padding-left: 1.35rem; }
+.seo-how li { padding: 3px 0 3px 4px; }
+.seo-faq { margin: 28px 0; }
+.seo-faq details {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.seo-faq summary {
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: 600;
+}
+.seo-faq details p { margin: 9px 0 0; }
+.seo-closing { margin-top: 24px; }
+@media (max-width: 640px) {
+  .seo-content { width: min(100% - 20px, 1080px); margin-top: 28px; padding: 22px 16px; }
+  .seo-feature-grid { grid-template-columns: 1fr; }
+}
+
+
+/* Results modal close icon */
+.results-card {
+  position: relative;
+}
+
+.results-card .result-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.results-card .result-close-btn svg {
+  width: 17px;
+  height: 17px;
+}
