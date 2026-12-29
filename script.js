@@ -1259,8 +1259,8 @@ themeToggle.addEventListener('click', () => {
         nextWordEl.classList.add('active');
       }
 
-      updateCaretPosition();
       adjustWordScroll();
+      updateCaretPosition();
       updateLiveStats();
       updateVisualTargetKey();
       return;
