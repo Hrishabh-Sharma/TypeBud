@@ -773,7 +773,7 @@ button {
   font-size: 1.35rem;
   line-height: 1.6;
   letter-spacing: 0.01em;
-  transition: top 0.15s ease;
+  transition: none !important;
 }
 
 /* Word & Character styling */
@@ -819,7 +819,7 @@ button {
   height: 1.3em;
   background-color: var(--caret-color);
   border-radius: 1px;
-  transition: left 0.08s ease-out, top 0.08s ease-out;
+  transition: left 0.08s ease-out;
   pointer-events: none;
   z-index: 5;
   animation: caretBlink 1s infinite;
