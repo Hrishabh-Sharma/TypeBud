@@ -766,6 +766,8 @@ button {
   right: 0;
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
+  box-sizing: border-box;
   gap: 0.6rem 0.75rem;
   font-family: var(--font-mono);
   font-size: 1.35rem;
@@ -779,6 +781,8 @@ button {
   position: relative;
   display: inline-flex;
   white-space: nowrap;
+  flex-shrink: 0;
+  line-height: inherit;
 }
 
 .char {
@@ -815,7 +819,7 @@ button {
   height: 1.3em;
   background-color: var(--caret-color);
   border-radius: 1px;
-  transition: left 0.08s ease-out;
+  transition: left 0.08s ease-out, top 0.08s ease-out;
   pointer-events: none;
   z-index: 5;
   animation: caretBlink 1s infinite;
