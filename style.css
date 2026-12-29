@@ -815,7 +815,7 @@ button {
   height: 1.3em;
   background-color: var(--caret-color);
   border-radius: 1px;
-  transition: left 0.08s ease-out, top 0.08s ease-out;
+  transition: left 0.08s ease-out;
   pointer-events: none;
   z-index: 5;
   animation: caretBlink 1s infinite;
