@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\n\nSitemap: https://typebud.cc.cd/sitemap.xml\n
